@@ -1,3 +1,4 @@
+
 name: OrangeFox - Build
 
 on:
@@ -14,7 +15,7 @@ on:
       DEVICE_TREE:
         description: 'Custom Recovery Tree'
         required: true
-        default: 'https://github.com/kinguser981/android_device_xiaomi_lake_OFRP'
+        default: 'https://github.com/FikLake/android_device_xiaomi_lake_OFRP'
 
       DEVICE_TREE_BRANCH:
         description: 'Custom Recovery Tree Branch'
@@ -72,6 +73,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
 
+      - name: Free Disk Space
+        run: |
+          echo "Disk before cleanup:"
+          df -h
+
+          sudo apt-get clean
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /usr/local/share/boost
+          sudo docker system prune -af || true
+
+          echo "Disk after cleanup:"
+          df -h
+
       - name: Display Inputs
         run: |
           echo "::group::User Environment Variables"
@@ -93,7 +108,6 @@ jobs:
       - name: Build Environment
         run: |
           sudo apt update
-          sudo apt -y upgrade
           git clone https://gitlab.com/OrangeFox/misc/scripts
           cd scripts
           sudo bash setup/android_build_env.sh
@@ -105,7 +119,7 @@ jobs:
           cd "${GITHUB_WORKSPACE}/OrangeFox"
 
           git config --global user.name "Fik - Luyuxiao"
-          git config --global user.email "EMAIL_GITHUB_KAMU"
+          git config --global user.email "grayspreset@gmail.com"
 
           git clone https://gitlab.com/OrangeFox/sync.git
           cd sync
