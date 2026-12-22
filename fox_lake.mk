@@ -28,7 +28,7 @@ OF_ENABLE_LPTOOLS := 1
 
 # Custom pic for maintainers about section info
 # Image should be 32 bit PNG 192 x 192 px - Size of image should be as small as possible 50kb
-OF_MAINTAINER := Samuel Kendall
+OF_MAINTAINER := Fik - Luyuxiao
 
 # Maximum permissible splash image size (in kilobytes); do *NOT* increase
 #OF_SPLASH_MAX_SIZE := 130
